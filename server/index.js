@@ -11,6 +11,7 @@ import quizRoutes from "./routes/quizzes.js";
 import voiceRoutes from "./routes/voice.js";
 import agentRoutes from "./routes/agent.js";
 import taskRoutes from "./routes/tasks.js";
+import libraryRoutes from "./routes/library.js";
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -37,7 +38,7 @@ const uploadLimit = rateLimit({ windowMs: 60 * 60 * 1000, max: 20, message: "Too
 const aiLimit = rateLimit({ windowMs: 60 * 1000, max: 20, message: "Too many AI requests." });
 
 app.post(["/api/auth/login", "/api/auth/register"], loginLimit);
-app.post("/api/documents", uploadLimit);
+app.post(["/api/documents", "/api/library/:bookId"], uploadLimit);
 app.post(
   ["/api/chats/message", "/api/agent", "/api/decks", "/api/quizzes", "/api/voice/transcribe", "/api/voice/speak"],
   aiLimit
@@ -56,6 +57,7 @@ app.use("/api/quizzes", quizRoutes);
 app.use("/api/voice", voiceRoutes);
 app.use("/api/agent", agentRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/library", libraryRoutes);
 
 // Connect to MongoDB first, then start the server
 async function start() {

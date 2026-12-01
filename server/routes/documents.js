@@ -2,13 +2,10 @@ import express from "express";
 import multer from "multer";
 import Document from "../models/Document.js";
 import requireAuth from "../middleware/requireAuth.js";
-import { readPdfPages, chunkPages } from "../services/pdf.js";
-import { embedChunks } from "../services/embeddings.js";
-import { saveChunks, deleteChunks } from "../services/vectorStore.js";
+import { deleteChunks } from "../services/vectorStore.js";
+import { ingestPdf, MAX_SIZE_MB } from "../services/ingest.js";
 
 const router = express.Router();
-const MAX_SIZE_MB = 25;
-const MAX_CHUNKS = 1500; // about 600 pages of text: protects the free AI limits and the 512 MB server
 
 // Keep the file in memory (we only need its text), only PDFs, max 25 MB
 const upload = multer({
@@ -54,42 +51,17 @@ router.get("/", async (req, res) => {
 
 // POST /api/documents: upload one PDF
 router.post("/", receivePdf, async (req, res) => {
-  const title = req.file.originalname.replace(/\.pdf$/i, "");
-  const document = await Document.create({
-    userId: req.userId,
-    title,
-    originalName: req.file.originalname,
-    sizeBytes: req.file.size,
-  });
-
   try {
-    const { totalPages, pages } = await readPdfPages(req.file.buffer);
-    const chunks = chunkPages(pages);
-
-    if (chunks.length === 0) {
-      throw new Error("No readable text in this PDF: its pages are images (a scan or an export as pictures). Run it through OCR first (for example Adobe Scan or ocrmypdf), then upload the new PDF.");
-    }
-    if (chunks.length > MAX_CHUNKS) {
-      throw new Error(
-        `This PDF has too much text (${totalPages} pages). The limit is about 600 pages: split it into smaller PDFs and upload them one by one.`
-      );
-    }
-
-    const embeddings = await embedChunks(chunks.map((chunk) => chunk.text));
-    await saveChunks({ userId: req.userId, documentId: document._id, title, chunks, embeddings });
-
-    document.pageCount = totalPages;
-    document.chunkCount = chunks.length;
-    document.status = "ready";
-    await document.save();
-
+    const document = await ingestPdf({
+      userId: req.userId,
+      buffer: req.file.buffer,
+      title: req.file.originalname.replace(/\.pdf$/i, ""),
+      originalName: req.file.originalname,
+      sizeBytes: req.file.size,
+    });
     res.status(201).json({ document });
   } catch (error) {
-    console.error("Upload failed:", error);
-    document.status = "failed";
-    document.errorMessage = error.message;
-    await document.save();
-    res.status(500).json({ message: `Could not process the PDF: ${error.message}`, document });
+    res.status(500).json({ message: `Could not process the PDF: ${error.message}`, document: error.document });
   }
 });
 

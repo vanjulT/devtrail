@@ -28,6 +28,7 @@ Two accounts, so you can check that each user only sees their own data.
 | Feature | What it does |
 | --- | --- |
 | **Library** | Upload PDFs (max 25 MB, about 600 pages of text). Each one is read page by page, cut into chunks and stored as vectors in your private space. Works in any language; scanned PDFs (pages that are only images) are refused with a clear message to run OCR first. |
+| **Free books** | A built-in list of free, legal developer PDFs (Git cheat sheets, HTTP RFCs, AI papers…). Search them, filter by topic and file size, sort them, and add one in a click: the server downloads it and prepares it like an upload. Only the listed links can be downloaded. |
 | **RAG chat** | Answers only from your PDFs, streamed word by word, with clickable citations `[1]` that open the source text and page. Says *"I couldn't find this in your material."* instead of guessing. |
 | **Flashcards & quizzes** | 10 cards or 5 questions from a PDF and topic. Every item must quote its source word for word, checked with Zod. Cards use spaced repetition (Leitner boxes: 0, 1, 3, 7, 14 days). |
 | **Voice** | Ask with your mic (Whisper), hear a natural answer (Gemini voice) that starts on the first sentence. Falls back to the browser's voice if needed. |
@@ -143,6 +144,7 @@ All routes except register, login and health need `Authorization: Bearer <token>
 | POST | `/api/auth/register` · `/api/auth/login` | Create an account / log in (returns a JWT) |
 | GET | `/api/auth/me` | The logged-in user |
 | GET · POST · DELETE | `/api/documents` · `/api/documents/:id` | List, upload (form-data `file`), delete PDFs |
+| GET · POST | `/api/library` · `/api/library/:bookId` | List the free books, add one to your library |
 | GET · DELETE | `/api/chats` · `/api/chats/:id` | List, open, delete chats |
 | POST | `/api/chats/message` | Ask a question (streamed answer) |
 | GET · POST · DELETE | `/api/decks` · `/api/decks/:id` | Flashcard decks |

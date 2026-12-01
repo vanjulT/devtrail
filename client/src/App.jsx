@@ -10,6 +10,7 @@ import StudyPage from "./pages/StudyPage.jsx";
 import DeckPage from "./pages/DeckPage.jsx";
 import QuizPage from "./pages/QuizPage.jsx";
 import PlanPage from "./pages/PlanPage.jsx";
+import FreeBooksPage from "./pages/FreeBooksPage.jsx";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
         }
       >
         <Route path="/library" element={<LibraryPage />} />
+        <Route path="/books" element={<FreeBooksPage />} />
         <Route path="/chat" element={<ChatPage />} />
         <Route path="/chat/:chatId" element={<ChatPage />} />
         <Route path="/study" element={<StudyPage />} />

@@ -32,6 +32,7 @@ export default function AppLayout() {
             aria-label="App"
           >
             <NavLink to="/library" className={linkClass}>Library</NavLink>
+            <NavLink to="/books" className={linkClass}>Free books</NavLink>
             <NavLink to="/chat" className={linkClass}>Chat</NavLink>
             <NavLink to="/study" className={linkClass}>Study</NavLink>
             <NavLink to="/plan" className={linkClass}>Plan</NavLink>

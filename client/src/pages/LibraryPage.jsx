@@ -107,13 +107,21 @@ export default function LibraryPage() {
           <h1 className="text-xl font-semibold">Your library</h1>
           <p className="text-sm text-muted">Upload docs, books or course notes as PDF (max {MAX_SIZE_MB} MB).</p>
         </div>
-        <button
-          onClick={() => fileInput.current.click()}
-          disabled={uploading}
-          className="rounded-md bg-brand px-5 py-3 font-semibold text-on-brand glow hover:bg-brand-hover disabled:opacity-60"
-        >
-          {uploading ? "Uploading…" : "Upload PDF"}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/books"
+            className="rounded-md border border-line-strong px-5 py-3 font-semibold hover:border-brand/50 hover:bg-brand/5"
+          >
+            Browse free books
+          </Link>
+          <button
+            onClick={() => fileInput.current.click()}
+            disabled={uploading}
+            className="rounded-md bg-brand px-5 py-3 font-semibold text-on-brand glow hover:bg-brand-hover disabled:opacity-60"
+          >
+            {uploading ? "Uploading…" : "Upload PDF"}
+          </button>
+        </div>
         <input ref={fileInput} type="file" accept="application/pdf" onChange={handleFileChosen} className="hidden" />
       </div>
 
@@ -151,7 +159,13 @@ export default function LibraryPage() {
       {!loading && !loadError && documents.length === 0 && (
         <div className="rounded-md border border-dashed border-line-strong p-10 text-center">
           <p className="text-lg">Your library is empty</p>
-          <p className="mt-2 text-muted">Upload your first PDF to start chatting with it.</p>
+          <p className="mt-2 text-muted">
+            Upload your first PDF, or{" "}
+            <Link to="/books" className="text-accent underline">
+              pick a free book
+            </Link>{" "}
+            to start chatting with it.
+          </p>
         </div>
       )}
 
