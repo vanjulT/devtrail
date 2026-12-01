@@ -28,6 +28,18 @@ const FEATURES = [
     ),
   },
   {
+    title: "Free books in one click",
+    text: "No PDF at hand? Pick a free developer book (Git cheat sheets, HTTP specs, AI papers), filter by size and start studying.",
+    tone: "slate",
+    icon: (
+      <Icon>
+        <path d="M4 19V5a1 1 0 0 1 1-1h4v16H5a1 1 0 0 1-1-1z" />
+        <path d="M9 4h4v16H9" />
+        <path d="M15.5 5.2l3.8-1 3 14.5-3.8 1z" />
+      </Icon>
+    ),
+  },
+  {
     title: "Flashcards & quizzes",
     text: "Turn any chapter into flashcards and “what does this code do?” quizzes, then track your scores over time.",
     tone: "mint",
@@ -402,13 +414,16 @@ export default function LandingPage() {
           <h2 id="features-title" className="mt-3 text-center text-3xl font-bold tracking-tight md:text-4xl">
             Everything you need to learn a new stack
           </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+            {/* 5 cards: 3 on the first row and 2 wider ones on the second (on a phone, one per row) */}
             {FEATURES.map((feature, i) => {
               const tone = TONES[feature.tone];
               return (
                 <SpotlightCard
                   key={feature.title}
-                  className={`reveal group rounded-lg border border-line bg-card/40 p-6 backdrop-blur-sm transition-all ${tone.hover}`}
+                  className={`reveal group rounded-lg border border-line bg-card/40 p-6 backdrop-blur-sm transition-all ${tone.hover} ${
+                    i < 3 ? "lg:col-span-2" : "lg:col-span-3"
+                  } ${i === FEATURES.length - 1 && FEATURES.length % 2 === 1 ? "sm:col-span-2" : ""}`}
                   style={{ animationDelay: `${450 + i * 120}ms` }}
                 >
                   <div
