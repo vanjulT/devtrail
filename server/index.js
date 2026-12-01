@@ -36,9 +36,12 @@ const loginLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: "Too 
 const uploadLimit = rateLimit({ windowMs: 60 * 60 * 1000, max: 20, message: "Too many uploads." });
 // One shared AI budget: a voice question uses 4 requests (transcribe, answer, 2 voice parts)
 const aiLimit = rateLimit({ windowMs: 60 * 1000, max: 20, message: "Too many AI requests." });
+// arXiv asks apps to search gently
+const searchLimit = rateLimit({ windowMs: 60 * 1000, max: 15, message: "Too many searches. Wait a minute." });
 
 app.post(["/api/auth/login", "/api/auth/register"], loginLimit);
-app.post(["/api/documents", "/api/library/:bookId"], uploadLimit);
+app.post(["/api/documents", "/api/library/:bookId", "/api/library/arxiv/:paperId"], uploadLimit);
+app.get("/api/library/arxiv", searchLimit);
 app.post(
   ["/api/chats/message", "/api/agent", "/api/decks", "/api/quizzes", "/api/voice/transcribe", "/api/voice/speak"],
   aiLimit

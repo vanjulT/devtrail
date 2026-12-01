@@ -29,7 +29,7 @@ const FEATURES = [
   },
   {
     title: "Free books in one click",
-    text: "No PDF at hand? Pick a free developer book (Git cheat sheets, HTTP specs, AI papers), filter by size and start studying.",
+    text: "No PDF at hand? Pick one of 31 free developer books or search 2 million arXiv papers, then start studying in one click.",
     tone: "slate",
     icon: (
       <Icon>
