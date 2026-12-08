@@ -237,7 +237,7 @@ function useInView() {
 const STEPS = [
   {
     title: "Upload",
-    text: "Drop in a PDF: docs, a book chapter or your course notes.",
+    text: "Drop in your own PDF, or pick one of 31 free books or an arXiv paper.",
     icon: (
       <Icon>
         <path d="M12 16V4M7 9l5-5 5 5" />
@@ -310,6 +310,103 @@ function HowItWorks() {
   );
 }
 
+// ---------- 2b. Free books: a whole section, so people see they don't need their own PDF ----------
+const BOOK_TOPICS = ["JavaScript", "Python", "Java", "Git", "Web & HTTP", "Operating systems", "Algorithms", "AI papers"];
+
+const SAMPLE_BOOKS = [
+  { title: "Eloquent JavaScript", topic: "JavaScript" },
+  { title: "Think Python", topic: "Python" },
+  { title: "Git cheat sheet", topic: "Git" },
+  { title: "Attention Is All You Need", topic: "AI" },
+];
+
+function FreeBooksShowcase({ booksLink }) {
+  return (
+    <section id="free-books" className="mt-32 scroll-mt-24 text-left" aria-labelledby="books-title">
+      <p className="text-center text-xs font-medium tracking-[0.25em] text-brand">NO PDF? NO PROBLEM</p>
+      <h2 id="books-title" className="mt-3 text-center text-3xl font-bold tracking-tight md:text-4xl">
+        31 free books and 2 million papers, ready to study
+      </h2>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-muted">
+        You don't need your own document to start. Open the Free books tab, pick a book or search arXiv, and DevTrail adds it
+        to your library. Then chat with it, make quizzes and plan your study, the same as with your own PDFs.
+      </p>
+
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {/* Free books card */}
+        <div className="rounded-lg border border-line bg-card/40 p-6 backdrop-blur-sm">
+          <div className="mb-4 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-brand/20 bg-brand/10 text-brand">
+              <Icon>
+                <path d="M4 19V5a1 1 0 0 1 1-1h4v16H5a1 1 0 0 1-1-1z" />
+                <path d="M9 4h4v16H9" />
+                <path d="M15.5 5.2l3.8-1 3 14.5-3.8 1z" />
+              </Icon>
+            </div>
+            <h3 className="text-lg font-semibold">31 free developer books</h3>
+          </div>
+          <p className="text-sm leading-relaxed text-muted">
+            Hand-picked, free-to-share books, cheat sheets and official specs. Filter by topic and size, and see how long each one
+            takes to get ready.
+          </p>
+          <ul className="mt-5 space-y-2">
+            {SAMPLE_BOOKS.map((book) => (
+              <li key={book.title} className="flex items-center justify-between rounded-md border border-line bg-page/50 px-3 py-2 text-sm">
+                <span className="text-soft">{book.title}</span>
+                <span className="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">{book.topic}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {BOOK_TOPICS.map((topic) => (
+              <span key={topic} className="rounded-full bg-raised/60 px-3 py-1 text-xs text-muted">{topic}</span>
+            ))}
+          </div>
+        </div>
+
+        {/* arXiv card */}
+        <div className="rounded-lg border border-line bg-card/40 p-6 backdrop-blur-sm">
+          <div className="mb-4 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-mint/20 bg-mint/10 text-mint">
+              <Icon>
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </Icon>
+            </div>
+            <h3 className="text-lg font-semibold">Live arXiv search</h3>
+          </div>
+          <p className="text-sm leading-relaxed text-muted">
+            Search more than 2 million research papers by keyword. Pick one and DevTrail downloads the PDF into your library, so
+            you can ask it questions with page citations.
+          </p>
+          <div className="mt-5 rounded-md border border-line bg-page/50 p-3">
+            <div className="flex items-center gap-2 rounded-md border border-line-strong/60 px-3 py-2 text-sm text-faint">
+              <Icon>
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </Icon>
+              retrieval augmented generation
+            </div>
+            <ol className="mt-3 space-y-2 text-sm">
+              <li className="text-soft">1. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</li>
+              <li className="text-soft">2. Retrieval-Augmented Generation for Large Language Models: A Survey</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-10 text-center">
+        <Link
+          to={booksLink}
+          className="inline-block rounded-md border border-brand/40 bg-brand/10 px-6 py-3 text-sm font-medium text-brand transition-all hover:bg-brand/20"
+        >
+          Browse the free books
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 // ---------- 3. Feature card with a soft cyan spotlight that follows the mouse ----------
 function SpotlightCard({ className = "", style, children }) {
   const ref = useRef(null);
@@ -338,6 +435,7 @@ function SpotlightCard({ className = "", style, children }) {
 export default function LandingPage() {
   const { user } = useAuth();
   const startLink = user ? "/library" : "/register";
+  const booksLink = user ? "/books" : "/register";
 
   return (
     <div className="min-h-screen bg-page font-sans text-ink selection:bg-brand/30 selection:text-brand">
@@ -357,6 +455,7 @@ export default function LandingPage() {
           <div className="hidden gap-8 text-sm text-muted md:flex">
             <a href="#features" className="transition-colors hover:text-brand">Features</a>
             <a href="#how-it-works" className="transition-colors hover:text-brand">How it works</a>
+            <a href="#free-books" className="transition-colors hover:text-brand">Free books</a>
           </div>
           <div className="flex items-center gap-3">
             <ThemeToggle />
@@ -385,7 +484,7 @@ export default function LandingPage() {
         </h1>
 
         <p className="reveal mx-auto mb-10 max-w-2xl text-base leading-relaxed text-muted md:text-lg" style={{ animationDelay: "240ms" }}>
-          Upload documentation, books and course notes. DevTrail answers with citations, quizzes you on real code and plans your
+          Upload your own docs, books and course notes, or pick from 31 free books and 2 million arXiv papers. DevTrail answers with citations, quizzes you on real code and plans your
           learning, day by day.
         </p>
 
@@ -407,6 +506,8 @@ export default function LandingPage() {
         <HeroPreview />
 
         <HowItWorks />
+
+        <FreeBooksShowcase booksLink={booksLink} />
 
         {/* 3. Feature grid: glass cards with 1px borders */}
         <section id="features" className="mt-32 scroll-mt-24 text-left" aria-labelledby="features-title">
@@ -444,7 +545,7 @@ export default function LandingPage() {
           <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-2/3 rounded-full bg-brand/15 blur-3xl" aria-hidden="true" />
           <h2 className="relative text-3xl font-bold tracking-tight md:text-4xl">Start learning from your own docs</h2>
           <p className="relative mx-auto mt-4 max-w-xl text-muted">
-            Upload your first PDF and ask it anything. Free, and it only takes a minute.
+            Upload your first PDF, or pick a free book, and ask it anything. Free, and it only takes a minute.
           </p>
           <Link
             to={startLink}
@@ -465,6 +566,7 @@ export default function LandingPage() {
           </div>
           <nav className="flex flex-wrap gap-6" aria-label="Footer">
             <a href="#features" className="transition-colors hover:text-brand">Features</a>
+            <a href="#free-books" className="transition-colors hover:text-brand">Free books</a>
             <Link to="/login" className="transition-colors hover:text-brand">Log in</Link>
           </nav>
         </div>
